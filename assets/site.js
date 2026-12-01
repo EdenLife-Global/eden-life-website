@@ -434,6 +434,7 @@
         headers: { 'Accept': 'application/json' }
       })
       .then(response => {
+        if (!response.ok) throw new Error(`Contact form request failed (${response.status})`);
         const area = document.getElementById('contactNotice');
         if (area) {
           area.innerHTML = '<div class="notice notice-success" role="alert">Thank you for your message! We will get back to you within 24–48 hours.</div>';
