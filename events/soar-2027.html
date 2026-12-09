@@ -22,12 +22,56 @@
     gtag('config', 'G-4365LMSZ8Q');
   </script>
   <style>
+    .soar-landing {
+      --soar-ink:#34150c;
+      --soar-cream:#fff5de;
+      --soar-gold:#ffca58;
+      --soar-red:#a92b0b;
+      --soar-teal:#00655e;
+    }
+    .soar-landing .page-hero {
+      --text-hi:#fff8e9;
+      --text-lo:#ffecd0;
+      background:
+        linear-gradient(90deg, #681807 0%, #a32708 44%, transparent 85%),
+        repeating-conic-gradient(from 224deg at 83% 110%, #ffffff20 0deg 2deg, transparent 2deg 9deg),
+        radial-gradient(ellipse at 88% 100%, #88e0ca 0%, #ffd55b 28%, #ff6b15 55%, #cd2108 90%);
+      border-bottom:4px solid var(--soar-gold);
+    }
+    .soar-landing .page-hero h1 { max-width:11ch; }
+    .soar-landing .breadcrumb :is(a,span) { color:var(--text-hi); }
+    .soar-landing .soar-theme { color:var(--soar-gold); font:900 clamp(2rem,6vw,4rem)/1.05 var(--font-display); margin-bottom:.45rem; }
     .soar-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+    .soar-landing .btn-primary { background:var(--soar-gold); border-color:var(--soar-gold); color:var(--soar-ink); }
+    .soar-landing .btn-primary:hover { background:#ffe4a3; border-color:#ffe4a3; }
+    .soar-landing .btn-ghost { background:#561909; border-color:#ffda91; color:#fff8e9; }
+    .soar-landing .btn-ghost:hover { background:#7c2510; }
+    .soar-landing a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .soar-landing .page-section {
+      --text-hi:var(--soar-ink);
+      --text-md:#623523;
+      --text-lo:#623523;
+      --border:#edbd87;
+      color:var(--text-md);
+      background:var(--soar-cream);
+    }
+    .soar-landing #schedule { scroll-margin-top:var(--nav-h); }
+    .soar-landing [aria-labelledby="attend-heading"] { background:linear-gradient(120deg,#e1f5eb,#bceade); }
+    .soar-landing [aria-labelledby="merch-heading"] { background:#ffe2a4; }
     .soar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin-top:1.5rem; }
-    .soar-card { padding:clamp(1.25rem,3vw,2rem); background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+    .soar-card { padding:clamp(1.25rem,3vw,2rem); background:#fffaf0; border:1px solid #edbd87; border-top:4px solid #de551c; border-radius:12px; }
+    [aria-labelledby="attend-heading"] .soar-card { background:#f6fffa; border-color:#8ccbbe; border-top-color:var(--soar-teal); }
     .soar-card h3 { margin-bottom:.75rem; }
     .soar-card ul { padding-inline-start:1.25rem; margin-bottom:.75rem; }
-    .soar-card a { text-decoration:underline; text-underline-offset:.2em; }
+    .soar-card a { color:var(--soar-teal); text-decoration:underline; text-underline-offset:.2em; }
+    @media (max-width:760px) {
+      .soar-landing .page-hero {
+        background:
+          linear-gradient(105deg,#681807 0%, #902509 47%, #7e210a55 100%),
+          repeating-conic-gradient(from 224deg at 100% 100%, #ffffff20 0deg 2deg, transparent 2deg 9deg),
+          linear-gradient(145deg,#c32308,#f14e15 60%,#ffb62a);
+      }
+    }
   </style>
 </head>
 <body class="page-body">
@@ -89,10 +133,8 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="soar-landing">
     <section class="page-hero">
-      <img src="/assets/photos/snow-smoke-stage.jpg" alt="" class="page-hero-bg" aria-hidden="true">
-      <div class="page-hero-veil" aria-hidden="true"></div>
       <div class="inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true"> › </span>
@@ -100,7 +142,7 @@
           <span aria-current="page">SOAR 2027</span>
         </nav>
         <h1>SOAR Conference 2027</h1>
-        <p class="lead"><strong style="color:var(--gold);font-size:clamp(2rem,6vw,4rem);font-family:var(--font-display);">JESUS</strong></p>
+        <p class="soar-theme">JESUS</p>
         <p class="lead">29–31 January 2027 · Lagos &amp; online</p>
         <div class="soar-actions">
           <a class="btn btn-primary" href="/soar-2027/register">Register for SOAR</a>
