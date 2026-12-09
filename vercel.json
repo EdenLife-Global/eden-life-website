@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/soar-2027/register",
+      "destination": "https://form.jotform.com/263421605829055",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
