@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; frame-src https://www.youtube.com https://www.google.com https://form.jotform.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://getform.io; form-action 'self' https://getform.io; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; frame-src https://www.youtube.com https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://getform.io; form-action 'self' https://getform.io https://submit.jotform.com https://form.jotform.com https://www.jotform.com; object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Register for SOAR Conference 2027 | Eden Life Experience Centre</title>
   <meta name="description" content="Register for SOAR Conference 2027, 29–31 January in Lagos and online.">
@@ -28,8 +28,17 @@
     .registration-panel, .registration-details { background:var(--surface); border:1px solid var(--border); border-radius:1.25rem; overflow:hidden; }
     .registration-panel { border-top:3px solid var(--gold); scroll-margin-top:6rem; }
     .registration-panel header, .registration-details { padding:clamp(1.25rem,3vw,2rem); }
-    .registration-panel iframe { display:block; width:100%; border:0; background:#fff; }
-    .registration-fallback { padding:1.25rem; margin:0; }
+    .registration-fields { display:grid; gap:1.25rem; padding:0 clamp(1.25rem,3vw,2rem) clamp(1.25rem,3vw,2rem); }
+    .registration-fields label { display:block; font-weight:600; }
+    .registration-names { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; }
+    .registration-fields input:not([type=radio]) { display:block; width:100%; min-height:3rem; margin-top:.35rem; padding:.65rem .8rem; border:1px solid var(--border); border-radius:.55rem; background:transparent; color:var(--text-hi); font:inherit; }
+    .registration-fields fieldset { min-width:0; margin:0; padding:0; border:0; }
+    .registration-fields legend { margin-bottom:.55rem; font-weight:600; }
+    .registration-options { display:grid; gap:.5rem; }
+    .registration-options label { display:flex; align-items:center; gap:.65rem; padding:.7rem .8rem; border:1px solid var(--border); border-radius:.55rem; cursor:pointer; }
+    .registration-options input { accent-color:var(--gold); }
+    .registration-fields :is(input,button):focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .registration-fields .btn { justify-self:start; }
     .registration-layout a:not(.btn) { text-decoration:underline; text-underline-offset:.2em; }
     .registration-details dl { margin:1.25rem 0; }
     .registration-details dt { color:var(--gold); font-weight:700; }
@@ -120,8 +129,25 @@
             <h2>Conference registration</h2>
             <p>Enter your details and choose how you’ll attend.</p>
           </header>
-          <iframe src="https://form.jotform.com/263421605829055" title="SOAR Conference 2027 registration form" width="100%" height="720"></iframe>
-          <p class="registration-fallback">Having trouble loading the form? <a href="https://form.jotform.com/263421605829055">Open the registration form directly</a>.</p>
+          <form class="registration-fields" action="https://submit.jotform.com/submit/263421605829055" method="post">
+            <input type="hidden" name="formID" value="263421605829055">
+            <input type="hidden" name="simple_spc" value="263421605829055-263421605829055">
+            <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+            <div class="registration-names">
+              <label>First name <input name="q3_q3_fullname1[first]" autocomplete="given-name" required></label>
+              <label>Last name <input name="q3_q3_fullname1[last]" autocomplete="family-name" required></label>
+            </div>
+            <label>Email address <input type="email" name="q4_q4_email2" autocomplete="email" required></label>
+            <fieldset>
+              <legend>How will you attend?</legend>
+              <div class="registration-options">
+                <label><input type="radio" name="q5_q5_radio3" value="Island Campus (Ajah)" required> Island Campus (Ajah)</label>
+                <label><input type="radio" name="q5_q5_radio3" value="Mainland Campus (Ogudu)"> Mainland Campus (Ogudu)</label>
+                <label><input type="radio" name="q5_q5_radio3" value="Online (@EdenLifeGlobal)"> Online (@EdenLifeGlobal)</label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">Register for SOAR</button>
+          </form>
         </div>
         <aside class="registration-details" aria-labelledby="registration-details-heading">
           <h2 id="registration-details-heading">Plan your attendance</h2>
