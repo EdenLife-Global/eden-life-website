@@ -10,7 +10,7 @@
   <meta property="og:title" content="Register for SOAR Conference 2027 | Eden Life Experience Centre">
   <meta property="og:description" content="Register for SOAR Conference 2027, 29–31 January in Lagos and online.">
   <meta property="og:url" content="https://www.edenlifeng.org/soar-2027/register">
-  <meta property="og:image" content="https://www.edenlifeng.org/assets/photos/snow-smoke-stage.jpg">
+  <meta property="og:image" content="https://www.edenlifeng.org/assets/photos/soar-2027-registration.jpg">
   <link rel="canonical" href="https://www.edenlifeng.org/soar-2027/register">
   <link rel="stylesheet" href="/assets/styles.css">
   <!-- Google tag (gtag.js) -->
@@ -22,11 +22,34 @@
     gtag('config', 'G-4365LMSZ8Q');
   </script>
   <style>
-    .soar-register-hero .btn { margin-top:1.5rem; }
+    .soar-register-hero {
+      padding:clamp(1.25rem,4vw,3rem) var(--px) clamp(2rem,5vw,4rem);
+      background:radial-gradient(ellipse at 88% 0%, #951e0b, transparent 52%), #260e09;
+      border-bottom:4px solid #ff9b38;
+    }
+    .soar-register-hero .inner { max-width:72rem; }
+    .soar-register-hero .breadcrumb { margin-bottom:1rem; }
+    .soar-register-hero .breadcrumb :is(a,span), .soar-register-hero .lead { color:#ffebd2; }
+    .soar-hero-grid { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); align-items:center; gap:clamp(1.25rem,4vw,3.5rem); }
+    .soar-hero-artwork { display:block; width:100%; height:auto; border-radius:1rem; box-shadow:0 16px 40px #16060085; }
+    .soar-register-hero h1 { color:#fff7ee; font-size:clamp(2.4rem,5vw,4.5rem); line-height:1; }
+    .soar-register-hero .btn { margin-top:1.25rem; }
+    .soar-registration { --gold:#ffbd68; }
+    .soar-registration .btn-primary { background:#ffb451; border-color:#ffb451; color:#291006; transition:background-color .2s, box-shadow .2s; }
+    .soar-registration .btn-primary:hover { background:#ffce87; border-color:#ffce87; box-shadow:0 4px 18px #ff9b3840; }
+    .soar-registration .btn-primary:focus-visible { outline:2px solid #ffcf8f; outline-offset:4px; }
+    .soar-registration .registration-section {
+      background:radial-gradient(ellipse at 3% 0%, #5b2013 0, transparent 40rem),
+        radial-gradient(ellipse at 100% 40%, #123936 0, transparent 38rem), #170d0b;
+    }
     .registration-theme { color:var(--gold); font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.75rem; }
     .registration-layout { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr); gap:clamp(1rem,4vw,3rem); align-items:start; }
-    .registration-panel, .registration-details { background:var(--surface); border:1px solid var(--border); border-radius:1.25rem; overflow:hidden; }
-    .registration-panel { border-top:3px solid var(--gold); scroll-margin-top:6rem; }
+    .registration-panel, .registration-details { background:#231511; border:1px solid #754938; border-radius:1.25rem; }
+    .registration-panel { border-top:3px solid #ff9b38; scroll-margin-top:6rem; }
+    .registration-details { border-top:3px solid #68d2c4; }
+    .registration-options label:has(:checked) { border-color:#ffb451; background:#48261a; }
+    .registration-fields .btn { min-height:3rem; cursor:pointer; }
+    .registration-fields .btn[aria-disabled="true"] { cursor:progress; }
     .registration-panel header, .registration-details { padding:clamp(1.25rem,3vw,2rem); }
     .registration-fields { display:grid; gap:1.25rem; padding:0 clamp(1.25rem,3vw,2rem) clamp(1.25rem,3vw,2rem); }
     .registration-fields label { display:block; font-weight:600; }
@@ -40,7 +63,7 @@
     .registration-fields :is(input,button):focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
     .registration-fields .btn { justify-self:start; }
     .registration-layout a:not(.btn) { text-decoration:underline; text-underline-offset:.2em; }
-    .programme-day { margin:1.5rem 0; }
+    .programme-day { margin:1.5rem 0; padding-left:.85rem; border-left:2px solid #965732; }
     .programme-day h3 { margin-bottom:.25rem; }
     .programme-day p { margin:0 0 .65rem; }
     .programme-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:.85rem 0; font-size:.875rem; line-height:1.35; }
@@ -50,7 +73,11 @@
     .programme-table td { text-align:right; font-variant-numeric:tabular-nums; }
     .programme-table small { display:block; font-weight:400; }
     .registration-details .btn { margin-top:.75rem; }
-    @media (max-width:760px) { .registration-layout { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:760px) {
+      .registration-layout, .soar-hero-grid { grid-template-columns:minmax(0,1fr); }
+      .registration-fields .btn { justify-self:stretch; }
+      .programme-day { padding-left:.6rem; }
+    }
   </style>
 </head>
 <body class="page-body">
@@ -112,23 +139,26 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="soar-registration">
     <section class="page-hero soar-register-hero" aria-labelledby="registration-title">
-      <img src="/assets/photos/snow-smoke-stage.jpg" alt="" class="page-hero-bg" aria-hidden="true">
-      <div class="page-hero-veil" aria-hidden="true"></div>
       <div class="inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true"> › </span>
           <a href="/events/soar-2027">SOAR 2027</a><span aria-hidden="true"> › </span>
           <span aria-current="page">Registration</span>
         </nav>
-        <p class="registration-theme">SOAR Conference 2027 · JESUS</p>
-        <h1 id="registration-title">Register for SOAR</h1>
-        <p class="lead">29–31 January 2027 · Lagos &amp; online</p>
-        <a class="btn btn-primary" href="#registration-form">Go to registration</a>
+        <div class="soar-hero-grid">
+          <img class="soar-hero-artwork" src="/assets/photos/soar-2027-registration.jpg" width="1280" height="720" fetchpriority="high" alt="SOAR Conference Jesus artwork, with a gold-robed figure against an orange sunburst">
+          <div>
+            <p class="registration-theme">SOAR Conference 2027 · JESUS</p>
+            <h1 id="registration-title">Register for SOAR</h1>
+            <p class="lead">29–31 January 2027 · Lagos &amp; online</p>
+            <a class="btn btn-primary" href="#registration-form">Go to registration</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="page-section dark" aria-label="Conference registration">
+    <section class="page-section registration-section" aria-label="Conference registration">
       <div class="inner registration-layout">
         <div class="registration-panel" id="registration-form">
           <header>
@@ -242,7 +272,23 @@
     </div>
   </footer>
 
+  <script>
+    const registrationForm = document.querySelector('.registration-fields');
+    const registrationButton = registrationForm.querySelector('button[type="submit"]');
+    const registrationButtonLabel = registrationButton.textContent;
+    registrationForm.addEventListener('submit', (event) => {
+      if (registrationButton.getAttribute('aria-disabled') === 'true') {
+        event.preventDefault();
+        return;
+      }
+      registrationButton.setAttribute('aria-disabled', 'true');
+      registrationButton.textContent = 'Submitting…';
+    });
+    window.addEventListener('pageshow', () => {
+      registrationButton.removeAttribute('aria-disabled');
+      registrationButton.textContent = registrationButtonLabel;
+    });
+  </script>
   <script src="../assets/site.js" defer></script>
 </body>
 </html>
-
