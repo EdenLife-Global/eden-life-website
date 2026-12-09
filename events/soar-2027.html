@@ -10,7 +10,7 @@
   <meta property="og:title" content="SOAR Conference 2027 | Eden Life Experience Centre">
   <meta property="og:description" content="Join EdenLife for SOAR Conference 2027, themed JESUS, from 29–31 January in Lagos and online. See the schedule and register.">
   <meta property="og:url" content="https://www.edenlifeng.org/events/soar-2027">
-  <meta property="og:image" content="https://www.edenlifeng.org/assets/photos/snow-smoke-stage.jpg">
+  <meta property="og:image" content="https://www.edenlifeng.org/assets/photos/soar-2027-registration.jpg">
   <link rel="canonical" href="https://www.edenlifeng.org/events/soar-2027">
   <link rel="stylesheet" href="../assets/styles.css">
   <!-- Google tag (gtag.js) -->
@@ -22,6 +22,11 @@
     gtag('config', 'G-4365LMSZ8Q');
   </script>
   <style>
+    .soar-artwork-hero .breadcrumb { margin-bottom:1.25rem; }
+    .soar-hero-grid { display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); align-items:center; gap:clamp(1.25rem,4vw,3rem); }
+    .soar-hero-artwork { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:12px; }
+    .soar-artwork-hero h1 { font-size:clamp(2rem,5vw,4.5rem); line-height:1.03; }
+    @media (max-width:760px) { .soar-hero-grid { grid-template-columns:minmax(0,1fr); } }
     .soar-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
     .soar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; margin-top:1.5rem; }
     .soar-card { padding:clamp(1.25rem,3vw,2rem); background:var(--surface); border:1px solid var(--border); border-radius:12px; }
@@ -90,21 +95,23 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero">
-      <img src="/assets/photos/snow-smoke-stage.jpg" alt="" class="page-hero-bg" aria-hidden="true">
-      <div class="page-hero-veil" aria-hidden="true"></div>
+    <section class="page-hero soar-artwork-hero">
       <div class="inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true"> › </span>
           <a href="/events">Events</a><span aria-hidden="true"> › </span>
           <span aria-current="page">SOAR 2027</span>
         </nav>
-        <h1>SOAR Conference 2027</h1>
-        <p class="lead"><strong style="color:var(--gold);font-size:clamp(2rem,6vw,4rem);font-family:var(--font-display);">JESUS</strong></p>
-        <p class="lead">29–31 January 2027 · Lagos &amp; online</p>
-        <div class="soar-actions">
-          <a class="btn btn-primary" href="/soar-2027/register">Register for SOAR</a>
-          <a class="btn btn-ghost" href="#schedule">View schedule</a>
+        <div class="soar-hero-grid">
+          <img class="soar-hero-artwork" src="/assets/photos/soar-2027-registration.jpg" width="1280" height="720" fetchpriority="high" alt="Official SOAR Conference 2027 artwork, themed JESUS">
+          <div>
+            <h1>SOAR Conference 2027</h1>
+            <p class="lead">29–31 January 2027 · Lagos &amp; online</p>
+            <div class="soar-actions">
+              <a class="btn btn-primary" href="/soar-2027/register">Register for SOAR</a>
+              <a class="btn btn-ghost" href="#schedule">View schedule</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
