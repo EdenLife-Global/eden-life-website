@@ -40,9 +40,15 @@
     .registration-fields :is(input,button):focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
     .registration-fields .btn { justify-self:start; }
     .registration-layout a:not(.btn) { text-decoration:underline; text-underline-offset:.2em; }
-    .registration-details dl { margin:1.25rem 0; }
-    .registration-details dt { color:var(--gold); font-weight:700; }
-    .registration-details dd { margin:0 0 1rem; }
+    .programme-day { margin:1.5rem 0; }
+    .programme-day h3 { margin-bottom:.25rem; }
+    .programme-day p { margin:0 0 .65rem; }
+    .programme-table { width:100%; table-layout:fixed; border-collapse:collapse; margin:.85rem 0; font-size:.875rem; line-height:1.35; }
+    .programme-table caption { padding:.55rem 0; text-align:left; font-size:1rem; font-weight:700; color:var(--gold); }
+    .programme-table :is(th,td) { padding:.5rem .25rem; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+    .programme-table th { width:62%; text-align:left; font-weight:600; }
+    .programme-table td { text-align:right; font-variant-numeric:tabular-nums; }
+    .programme-table small { display:block; font-weight:400; }
     .registration-details .btn { margin-top:.75rem; }
     @media (max-width:760px) { .registration-layout { grid-template-columns:minmax(0,1fr); } }
   </style>
@@ -150,13 +156,65 @@
           </form>
         </div>
         <aside class="registration-details" aria-labelledby="registration-details-heading">
-          <h2 id="registration-details-heading">Plan your attendance</h2>
-          <dl>
-            <dt>Friday, 29 January</dt><dd>5:00 pm · Island Campus only</dd>
-            <dt>Saturday, 30 January</dt><dd>8:00 am, 12:00 pm and 4:30 pm · Both campuses</dd>
-            <dt>Sunday, 31 January</dt><dd>10:00 am · Both campuses</dd>
-          </dl>
-          <p>All times are WAT. Watch online at <a href="https://www.youtube.com/@EdenLifeGlobal/live">EdenLife Global</a>.</p>
+          <h2 id="registration-details-heading">Programme Schedule</h2>
+          <section class="programme-day">
+            <h3>Friday, 29 January</h3>
+            <p>Island Campus (Ajah) only</p>
+            <table class="programme-table">
+              <caption>Nigeria · 5:00 PM WAT</caption>
+              <tbody>
+                <tr><th scope="row">UK</th><td>4:00 PM</td></tr>
+                <tr><th scope="row">Canada &amp; USA East <small>Toronto / New York</small></th><td>11:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA West <small>Vancouver / Los Angeles</small></th><td>8:00 AM</td></tr>
+                <tr><th scope="row">Dubai</th><td>8:00 PM</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="programme-day">
+            <h3>Saturday, 30 January</h3>
+            <p>Island (Ajah) &amp; Mainland (Ogudu) campuses</p>
+            <table class="programme-table">
+              <caption>Nigeria · 8:00 AM WAT</caption>
+              <tbody>
+                <tr><th scope="row">UK</th><td>7:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA East <small>Toronto / New York</small></th><td>2:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA West <small>Vancouver / Los Angeles</small></th><td>11:00 PM · Fri, 29 Jan</td></tr>
+                <tr><th scope="row">Dubai</th><td>11:00 AM</td></tr>
+              </tbody>
+            </table>
+            <table class="programme-table">
+              <caption>Nigeria · 12:00 PM WAT</caption>
+              <tbody>
+                <tr><th scope="row">UK</th><td>11:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA East <small>Toronto / New York</small></th><td>6:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA West <small>Vancouver / Los Angeles</small></th><td>3:00 AM</td></tr>
+                <tr><th scope="row">Dubai</th><td>3:00 PM</td></tr>
+              </tbody>
+            </table>
+            <table class="programme-table">
+              <caption>Nigeria · 4:30 PM WAT</caption>
+              <tbody>
+                <tr><th scope="row">UK</th><td>3:30 PM</td></tr>
+                <tr><th scope="row">Canada &amp; USA East <small>Toronto / New York</small></th><td>10:30 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA West <small>Vancouver / Los Angeles</small></th><td>7:30 AM</td></tr>
+                <tr><th scope="row">Dubai</th><td>7:30 PM</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="programme-day">
+            <h3>Sunday, 31 January</h3>
+            <p>Island (Ajah) &amp; Mainland (Ogudu) campuses</p>
+            <table class="programme-table">
+              <caption>Nigeria · 10:00 AM WAT</caption>
+              <tbody>
+                <tr><th scope="row">UK</th><td>9:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA East <small>Toronto / New York</small></th><td>4:00 AM</td></tr>
+                <tr><th scope="row">Canada &amp; USA West <small>Vancouver / Los Angeles</small></th><td>1:00 AM</td></tr>
+                <tr><th scope="row">Dubai</th><td>1:00 PM</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <p>Watch online at <a href="https://www.youtube.com/@EdenLifeGlobal/live">EdenLife Global</a>.</p>
           <a class="btn btn-ghost" href="/events/soar-2027#schedule">View conference details</a>
         </aside>
       </div>
